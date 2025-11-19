@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Force Sentinel</title>
+    <style>
+        :root{
+            --topbar-height: 100px;
+            --footer-height: 70px;
+            --gold: #ffb029;
+        }
+        *{box-sizing:border-box}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: url('img/fondo.png') center/cover no-repeat;
+            filter: blur(4px);
+            z-index: -2;
+        }
+
+        .bg-dim {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: -1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding-top: var(--topbar-height);
+            padding-bottom: var(--footer-height);
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--topbar-height);
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            padding: 8px 20px;
+        }
+
+        /* BOTONES ARRIBA A LA DERECHA */
+        .nav-buttons {
+            position: absolute;
+            right: 20px;
+            top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-buttons button {
+            background: rgb(255, 166, 0);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .top-bar img {
+            max-height: 84px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .title-wrap{
+            margin-top: 18px;
+        }
+
+        .title {
+            font-size: 3.2rem;
+            font-family: Impact, sans-serif;
+            color: rgb(255, 166, 0);
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
+            letter-spacing: 3px;
+            margin: 6px 10px 0 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #d6d6d6;
+            margin-top: 6px;
+        }
+
+        .about {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto 20px auto;
+            background: rgba(0,0,0,0.25);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .about h2{ color: var(--gold); margin: 0 0 10px 0 }
+        .about p{ color: #ddd; line-height:1.4 }
+
+        /* Carrusel SOLO EN PAGE1 */
+        .carousel {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .carousel-track{
+            display:flex;
+            width: 500%; /* if 5 images */
+            animation: slide 30s linear infinite;
+        }
+
+        .carousel img{
+            width:100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        @keyframes slide{
+            0%   { transform: translateX(0%); }
+            20%  { transform: translateX(-100%); }
+            40%  { transform: translateX(-200%); }
+            60%  { transform: translateX(-300%); }
+            80%  { transform: translateX(-400%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .join-btn{
+            margin: 28px auto;
+            padding: 14px 36px;
+            font-size: 1.2rem;
+            font-weight:700;
+            background: var(--gold);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: var(--footer-height);
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 5;
+        }
+
+        .footer .left{ display:flex; align-items:center; gap:12px }
+        .footer .left span{ font-size: 0.95rem }
+        .footer img{ height: 22px }
+
+        .footer .right{ display:flex; align-items:center; gap:8px }
+        .fb-btn{
+            background: #3b5998;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        @media (max-width:600px){
+            .title{ font-size:2rem }
+            .carousel img{ height:200px }
+            .top-bar img{ max-height:60px }
+            .nav-buttons { right: 8px; gap: 8px; top: 20px; }
+        }
+
+        /* PAGINAS OCULTAS */
+        .page { display: none; }
+
+        /* instructores layout */
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        .row .text-box {
+            width: 50%;
+            background: rgba(0,0,0,0.25);
+            padding: 18px;
+            border-radius: 8px;
+            color: #ddd;
+        }
+        .row img {
+            width: 45%;
+            border-radius: 10px;
+        }
+
+        hr.gold-separator {
+            width: 90%;
+            height: 3px;
+            background: var(--gold);
+            border: none;
+            margin: 40px auto;
+        }
+
+        .spec-block {
+            width: 90%;
+            max-width: 900px;
+            background: rgba(0,0,0,0.25);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px auto;
+            text-align: center;
+        }
+        .spec-block img { width: 60%; border-radius: 8px; margin-top: 10px; }
+
+    </style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="bg-dim"></div>
+
+<div class="top-bar">
+    <img src="img/logo.png" alt="Logo Task Force Sentinel" />
+    <div class="nav-buttons">
+        <button onclick="showPage('page1')">Inicio</button>
+        <button onclick="showPage('page2')">Unidades</button>
+        <button onclick="showPage('page3')">Instructores y Especialidades</button>
+    </div>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page" style="display:block;">
+    <div class="container">
+        <div class="title-wrap">
+            <div class="title">TASK FORCE SENTINEL</div>
+            <div class="subtitle">Clan de Misil de Arma 3</div>
+        </div>
+
+        <div class="about">
+            <h2>¿QUIÉNES SOMOS?</h2>
+            <p>Task Force Sentinel es una unidad táctica de simulación militar especializada en operaciones con misiles dentro del universo de Arma 3. Reunimos jugadores de toda la comunidad hispanohablante, comprometidos con el realismo, la disciplina y el trabajo en equipo. Operamos en un entorno militar ficticio diseñado para ofrecer una experiencia inmersiva, estratégica y cooperativa.</p>
+        </div>
+
+        <div class="carousel" aria-hidden="false">
+            <div class="carousel-track">
+                <img src="img/imagen1.png" alt="imagen1" />
+                <img src="img/imagen2.png" alt="imagen2" />
+                <img src="img/imagen3.png" alt="imagen3" />
+                <img src="img/imagen4.png" alt="imagen4" />
+                <img src="img/imagen5.png" alt="imagen5" />
+            </div>
+        </div>
+
+        <button class="join-btn" onclick="window.location.href='https://forms.gle/gGXG2oXbSEQ998817'">UNIRSE!</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="container">
+        <div class="about">
+            <h2>HAMMER</h2>
+            <p>after</p>
+            <img src="img/imgHammer.png" alt="Hammer" style="width:70%; border-radius:10px;">
+        </div>
+
+        <div class="about">
+            <h2>DAGGER</h2>
+            <p>after</p>
+            <img src="img/imgDagger.png" alt="Dagger" style="width:70%; border-radius:10px;">
+        </div>
+
+        <div class="about">
+            <h2>SENTINEL</h2>
+            <p>after</p>
+            <img src="img/imgSentinel.png" alt="Sentinel" style="width:70%; border-radius:10px;">
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="container">
+        <div class="about">
+            <h2>Instructores y Especialidades</h2>
+            <p>(Contenido temporal)</p>
+        </div>
+
+        <!-- Instructor 1: text left, image right -->
+        <div class="row">
+            <div class="text-box">after</div>
+            <img src="img/instructor1.png" alt="Instructor 1">
+        </div>
+
+        <!-- Instructor 2: image left, text right -->
+        <div class="row">
+            <img src="img/instructor2.png" alt="Instructor 2">
+            <div class="text-box">after</div>
+        </div>
+
+        <hr class="gold-separator">
+
+        <!-- 10 especialidades intercaladas: text then image for each block -->
+        <div class="spec-block"><h3>Especialidad 1</h3><p>after</p><img src="img/especialidad1.png" alt="Especialidad 1"></div>
+        <div class="spec-block"><h3>Especialidad 2</h3><p>after</p><img src="img/especialidad2.png" alt="Especialidad 2"></div>
+        <div class="spec-block"><h3>Especialidad 3</h3><p>after</p><img src="img/especialidad3.png" alt="Especialidad 3"></div>
+        <div class="spec-block"><h3>Especialidad 4</h3><p>after</p><img src="img/especialidad4.png" alt="Especialidad 4"></div>
+        <div class="spec-block"><h3>Especialidad 5</h3><p>after</p><img src="img/especialidad5.png" alt="Especialidad 5"></div>
+        <div class="spec-block"><h3>Especialidad 6</h3><p>after</p><img src="img/especialidad6.png" alt="Especialidad 6"></div>
+        <div class="spec-block"><h3>Especialidad 7</h3><p>after</p><img src="img/especialidad7.png" alt="Especialidad 7"></div>
+        <div class="spec-block"><h3>Especialidad 8</h3><p>after</p><img src="img/especialidad8.png" alt="Especialidad 8"></div>
+        <div class="spec-block"><h3>Especialidad 9</h3><p>after</p><img src="img/especialidad9.png" alt="Especialidad 9"></div>
+        <div class="spec-block"><h3>Especialidad 10</h3><p>after</p><img src="img/especialidad10.png" alt="Especialidad 10"></div>
+
+    </div>
+</div>
+
+<div class="footer">
+    <div class="left">
+        <span>Visítanos en nuestras redes sociales</span>
+    </div>
+    <div class="right">
+        
+        <a class="fb-btn" href="https://www.facebook.com/groups/908019930023946/user/61557557915203/?locale=es_LA" target="_blank">Facebook</a>
+    </div>
+</div>
+
+<script>
+function showPage(pageId) {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page3").style.display = "none";
+
+    document.getElementById(pageId).style.display = "block";
+    // Pause carousel when not on page1
+    var track = document.querySelector('.carousel-track');
+    if (track) {
+        track.style.animationPlayState = (pageId === 'page1') ? 'running' : 'paused';
+    }
+}
+
+// Ensure carousel pauses at start if not on page1
+document.addEventListener('DOMContentLoaded', function() {
+    var track = document.querySelector('.carousel-track');
+    if (track) track.style.animationPlayState = 'running';
+});
+</script>
+
+</body>
+</html>
